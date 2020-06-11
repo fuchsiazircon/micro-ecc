@@ -66,6 +66,17 @@ static int default_RNG(uint8_t *dest, unsigned size) {
 }
 #define default_RNG_defined 1
 
+#elif defined(__Fuchsia__)
+#include <sys/types.h>
+#include <unistd.h>
+#include <zircon/syscalls.h>
+
+static int default_RNG(uint8_t *dest, unsigned size) {
+    zx_cprng_draw(dest, size);
+    return 1;
+}
+#define default_RNG_defined 1
+
 #endif /* platform */
 
 #endif /* _UECC_PLATFORM_SPECIFIC_H_ */
