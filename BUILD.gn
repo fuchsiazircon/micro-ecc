@@ -22,7 +22,7 @@ source_set("micro-ecc") {
   public_configs = [ ":micro-ecc_config" ]
   deps = [
     ":micro-ecc-headers",
-    "//zircon/public/lib/zx",
+    "//zircon/system/ulib/zx",
   ]
 
   # TODO(fxb/58162): delete the below and fix compiler warnings
