@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//build/test/test_package.gni")
+import("//src/sys/build/components.gni")
 
 # micro-ecc library
 source_set("micro-ecc") {
@@ -56,12 +56,15 @@ config("micro-ecc_config") {
 # micro-ecc test binaries
 template("micro_ecc_test") {
   assert(defined(invoker.sources), "must specify sources")
-  executable(target_name) {
+  executable("${target_name}_bin") {
     testonly = true
     visibility = [ ":*" ]
     sources = invoker.sources
     configs += [ ":micro-ecc-test_config" ]
     deps = [ ":micro-ecc" ]
+  }
+  fuchsia_unittest_component(target_name) {
+    deps = [ ":${target_name}_bin" ]
   }
 }
 
@@ -86,25 +89,11 @@ config("micro-ecc-test_config") {
 }
 
 # micro-ecc test package
-unittest_package("micro-ecc-tests") {
-  deps = [
+fuchsia_test_package("micro-ecc-tests") {
+  test_components = [
     ":compress_test",
     ":compute_test",
     ":ecdh_test",
     ":ecdsa_test",
-  ]
-  tests = [
-    {
-      name = "compress_test"
-    },
-    {
-      name = "compute_test"
-    },
-    {
-      name = "ecdh_test"
-    },
-    {
-      name = "ecdsa_test"
-    },
   ]
 }
