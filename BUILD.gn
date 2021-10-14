@@ -61,7 +61,10 @@ template("micro_ecc_test") {
     visibility = [ ":*" ]
     sources = invoker.sources
     configs += [ ":micro-ecc-test_config" ]
-    deps = [ ":micro-ecc" ]
+    deps = [
+      ":micro-ecc",
+      "//src/sys/testing/elftest",
+    ]
   }
   fuchsia_unittest_component(target_name) {
     deps = [ ":${target_name}_bin" ]
