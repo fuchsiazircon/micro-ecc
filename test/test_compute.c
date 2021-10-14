@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 
-void vli_print(char *str, uint8_t *vli, unsigned int size) {
+void vli_print(const char *str, uint8_t *vli, unsigned int size) {
     printf("%s ", str);
     for(unsigned i=0; i<size; ++i) {
         printf("%02X ", (unsigned)vli[i]);
