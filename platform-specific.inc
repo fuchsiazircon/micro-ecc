@@ -66,6 +66,7 @@ static int default_RNG(uint8_t *dest, unsigned size) {
 }
 #define default_RNG_defined 1
 
+<<<<<<< HEAD   (37b79f [build] //src/sys/build -> //build/components)
 #elif defined(__Fuchsia__)
 #include <sys/types.h>
 #include <unistd.h>
@@ -74,6 +75,28 @@ static int default_RNG(uint8_t *dest, unsigned size) {
 static int default_RNG(uint8_t *dest, unsigned size) {
     zx_cprng_draw(dest, size);
     return 1;
+=======
+#elif defined(RIOT_VERSION)
+
+#include <random.h>
+
+static int default_RNG(uint8_t *dest, unsigned size) {
+    random_bytes(dest, size);
+    return 1;
+}
+#define default_RNG_defined 1
+
+#elif defined(NRF52_SERIES)
+
+#include "app_error.h"
+#include "nrf_crypto_rng.h"
+
+static int default_RNG(uint8_t *dest, unsigned size) 
+{
+    // make sure to call nrf_crypto_init and nrf_crypto_rng_init first
+    ret_code_t ret_code = nrf_crypto_rng_vector_generate(dest, size);
+    return (ret_code == NRF_SUCCESS) ? 1 : 0;
+>>>>>>> BRANCH (24c60e Add test vector for ECDSA secp256k1)
 }
 #define default_RNG_defined 1
 
